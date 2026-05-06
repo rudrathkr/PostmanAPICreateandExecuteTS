@@ -1,0 +1,214 @@
+{
+  "info": {
+    "name": "Dummy REST API Employee Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Employees",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://dummy.restapiexample.com/api/v1/employees"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response has employee array\", function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.status).to.eql(\"success\");",
+              "  pm.expect(json.data).to.be.an(\"array\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Employee By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://dummy.restapiexample.com/api/v1/employee/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response has employee object\", function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.status).to.eql(\"success\");",
+              "  pm.expect(json.data).to.have.property(\"employee_name\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://dummy.restapiexample.com/api/v1/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rudra MCP\",\n  \"salary\": \"90000\",\n  \"age\": \"30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Employee created\", function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.status).to.eql(\"success\");",
+              "  pm.expect(json.data.name).to.eql(\"Rudra MCP\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Employee",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://dummy.restapiexample.com/api/v1/update/21",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rudra Updated\",\n  \"salary\": \"120000\",\n  \"age\": \"31\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Employee updated\", function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.status).to.eql(\"success\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Employee",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://dummy.restapiexample.com/api/v1/delete/2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Employee deleted\", function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.status).to.eql(\"success\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
